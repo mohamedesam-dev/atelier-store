@@ -1,26 +1,498 @@
 @import "tailwindcss";
 
+/* ==========================================================================
+   Atelier design system
+   Direction: editorial luxury retail — monochrome, square-cornered, hairline
+   borders, generous whitespace, small uppercase tracked UI text, large light
+   serif display type, full-bleed portrait imagery.
+   ========================================================================== */
+
+/* ---- Design tokens ------------------------------------------------------ */
+@theme {
+  /* Colors: near-monochrome. Use `accent` sparingly (sale, focus, badges). */
+  --color-paper: #ffffff;
+  --color-ink: #121212;
+  --color-ink-soft: #4a4a4a; /* secondary text */
+  --color-ink-mute: #767676; /* captions, placeholders (4.5:1 on white) */
+  --color-stone-50: #f7f6f4; /* alt section / image placeholder background */
+  --color-stone-100: #efede9;
+  --color-hairline: #e3e1dd; /* default 1px borders and dividers */
+  --color-hairline-strong: #121212; /* inputs, outline buttons */
+  --color-accent: #1f3d2f;
+  --color-danger: #a4161a;
+
+  /* Typography */
+  --font-sans: var(--font-geist-sans), "Helvetica Neue", Arial, sans-serif;
+  --font-display: var(--font-cormorant), "Times New Roman", serif;
+
+  --text-2xs: 0.6875rem; /* 11px: eyebrow, nav, buttons */
+  --text-2xs--line-height: 1rem;
+  --text-xs: 0.75rem;
+  --text-xs--line-height: 1.125rem;
+  --text-sm: 0.875rem; /* body default */
+  --text-sm--line-height: 1.5rem;
+  --text-base: 1rem;
+  --text-base--line-height: 1.625rem;
+  --text-display-sm: clamp(1.75rem, 1.4rem + 1.5vw, 2.5rem);
+  --text-display-sm--line-height: 1.15;
+  --text-display-md: clamp(2.25rem, 1.6rem + 2.8vw, 4rem);
+  --text-display-md--line-height: 1.05;
+  --text-display-lg: clamp(3rem, 2rem + 5vw, 7rem);
+  --text-display-lg--line-height: 1;
+
+  --tracking-label: 0.14em; /* uppercase UI text */
+  --tracking-wide-label: 0.22em; /* eyebrows, logo */
+
+  /* Layout */
+  --container-page: 105rem; /* 1680px: wide, edge-to-edge feel */
+  --container-prose: 40rem;
+  --container-narrow: 72rem;
+
+  /* Breakpoints (mobile first) */
+  --breakpoint-sm: 40rem;
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 64rem;
+  --breakpoint-xl: 80rem;
+  --breakpoint-2xl: 100rem;
+
+  /* Radius: everything is square. */
+  --radius-xs: 0;
+  --radius-sm: 0;
+  --radius-md: 0;
+  --radius-lg: 0;
+  --radius-xl: 0;
+  --radius-2xl: 0;
+
+  /* Motion */
+  --ease-luxe: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --duration-ui: 200ms;
+}
+
+/* ---- Fluid layout variables (not Tailwind theme keys) ------------------- */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --gutter: clamp(1rem, 0.5rem + 2.2vw, 3rem); /* page side padding */
+  --grid-gap: clamp(0.5rem, 0.25rem + 1vw, 1.5rem);
+  --section-space: clamp(3rem, 2rem + 5vw, 8rem); /* vertical rhythm */
+  --header-height: 3.5rem;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
+@media (min-width: 64rem) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --header-height: 4.5rem;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* ---- Base --------------------------------------------------------------- */
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: var(--header-height);
+  }
+
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: var(--text-sm);
+    line-height: var(--text-sm--line-height);
+    font-weight: 400;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 300;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+
+  h1 {
+    font-size: var(--text-display-md);
+    line-height: var(--text-display-md--line-height);
+  }
+  h2 {
+    font-size: var(--text-display-sm);
+    line-height: var(--text-display-sm--line-height);
+  }
+  h3 {
+    font-size: 1.25rem;
+    line-height: 1.3;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  img,
+  picture,
+  video {
+    display: block;
+    max-width: 100%;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  ::selection {
+    background: var(--color-ink);
+    color: var(--color-paper);
+  }
+
+  /* Single, consistent focus treatment: 2px ink outline, offset. */
+  :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 3px;
+  }
+
+  /* Form fields: square, hairline-bottom feel, 16px on mobile to prevent iOS zoom. */
+  :where(input, select, textarea) {
+    width: 100%;
+    background: var(--color-paper);
+    border: 1px solid var(--color-hairline);
+    padding: 0.875rem 1rem;
+    font: inherit;
+    font-size: max(1rem, var(--text-sm));
+    transition: border-color var(--duration-ui) var(--ease-luxe);
+  }
+  :where(input, select, textarea):hover {
+    border-color: var(--color-ink-mute);
+  }
+  :where(input, select, textarea):focus {
+    border-color: var(--color-ink);
+  }
+  :where(input, textarea)::placeholder {
+    color: var(--color-ink-mute);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* ---- Utilities (usable as `class="..."`, with Tailwind variants) -------- */
+
+/* Containers */
+@utility container-page {
+  width: 100%;
+  max-width: var(--container-page);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+@utility container-narrow {
+  width: 100%;
+  max-width: var(--container-narrow);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+@utility container-prose {
+  width: 100%;
+  max-width: var(--container-prose);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+/* Bleeds to the viewport edge regardless of parent container. */
+@utility full-bleed {
+  width: 100vw;
+  margin-inline: calc(50% - 50vw);
+}
+
+/* Vertical rhythm */
+@utility section-y {
+  padding-block: var(--section-space);
+}
+@utility section-mt {
+  margin-top: var(--section-space);
+}
+
+/* Type roles */
+@utility eyebrow {
+  font-family: var(--font-sans);
+  font-size: var(--text-2xs);
+  line-height: var(--text-2xs--line-height);
+  letter-spacing: var(--tracking-wide-label);
+  text-transform: uppercase;
+  font-weight: 500;
+}
+@utility label-caps {
+  font-family: var(--font-sans);
+  font-size: var(--text-2xs);
+  line-height: var(--text-2xs--line-height);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  font-weight: 500;
+}
+@utility display-lg {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: var(--text-display-lg);
+  line-height: var(--text-display-lg--line-height);
+  letter-spacing: -0.02em;
+}
+@utility display-md {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: var(--text-display-md);
+  line-height: var(--text-display-md--line-height);
+  letter-spacing: -0.01em;
+}
+@utility display-sm {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: var(--text-display-sm);
+  line-height: var(--text-display-sm--line-height);
+}
+
+/* Borders: 1px hairlines only; no shadows, no rounding. */
+@utility border-hairline {
+  border: 1px solid var(--color-hairline);
+}
+@utility border-t-hairline {
+  border-top: 1px solid var(--color-hairline);
+}
+@utility border-b-hairline {
+  border-bottom: 1px solid var(--color-hairline);
+}
+@utility divide-hairline {
+  & > * + * {
+    border-top: 1px solid var(--color-hairline);
+  }
+}
+
+/* Responsive primitives */
+/* Product / editorial grid: 2 cols phone, 3 tablet, 4 desktop, 5 ultrawide. */
+@utility product-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--grid-gap);
+  row-gap: calc(var(--grid-gap) * 2.5);
+  @media (min-width: 48rem) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  @media (min-width: 64rem) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  @media (min-width: 100rem) {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+/* Two-up editorial split that stacks on mobile. */
+@utility split {
+  display: grid;
+  gap: var(--grid-gap);
+  @media (min-width: 48rem) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+/* Vertical flow with consistent gap: style="--stack: 1.5rem" to override. */
+@utility stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--stack, 1rem);
+}
+/* Portrait product image frame (4:5), placeholder tone while loading. */
+@utility frame-product {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  background: var(--color-stone-50);
+  overflow: hidden;
+  & > img,
+  & > video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+@utility frame-hero {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  background: var(--color-stone-50);
+  overflow: hidden;
+  /* From tablet up: 16:9 but never taller than 85% of the viewport. An explicit
+     height (not aspect-ratio + max-height) keeps the width at 100%. */
+  @media (min-width: 48rem) {
+    aspect-ratio: auto;
+    height: min(56.25vw, 85svh);
+  }
+  & > img,
+  & > video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+/* Horizontal scroller (carousels, size pickers) with hidden scrollbar. */
+@utility scroll-row {
+  display: flex;
+  gap: var(--grid-gap);
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+  & > * {
+    scroll-snap-align: start;
+    flex: none;
+  }
+}
+@utility sr-only-focusable {
+  &:not(:focus):not(:focus-within) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+/* ---- Components --------------------------------------------------------- */
+@layer components {
+  /* Buttons: rectangular, uppercase micro-type, instant ink/paper inversion. */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.625rem;
+    min-height: 3rem; /* 48px touch target */
+    padding: 0.875rem 2rem;
+    border: 1px solid var(--color-ink);
+    background: transparent;
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: var(--text-2xs);
+    line-height: 1;
+    font-weight: 500;
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    white-space: nowrap;
+    cursor: pointer;
+    transition:
+      background-color var(--duration-ui) var(--ease-luxe),
+      color var(--duration-ui) var(--ease-luxe),
+      border-color var(--duration-ui) var(--ease-luxe);
+  }
+  .btn:hover {
+    background: var(--color-ink);
+    color: var(--color-paper);
+  }
+  .btn:disabled,
+  .btn[aria-disabled="true"] {
+    opacity: 0.4;
+    cursor: not-allowed;
+    pointer-events: none;
+  }
+
+  /* Primary: filled ink, inverts to outline on hover. */
+  .btn-primary {
+    background: var(--color-ink);
+    color: var(--color-paper);
+  }
+  .btn-primary:hover {
+    background: var(--color-paper);
+    color: var(--color-ink);
+  }
+
+  /* Secondary is the default `.btn` outline. */
+
+  /* On dark imagery. */
+  .btn-light {
+    border-color: var(--color-paper);
+    color: var(--color-paper);
+  }
+  .btn-light:hover {
+    background: var(--color-paper);
+    color: var(--color-ink);
+  }
+
+  /* Text button: no box, underlined label. */
+  .btn-text {
+    min-height: 0;
+    padding: 0 0 0.25rem;
+    border: 0;
+    border-bottom: 1px solid currentColor;
+  }
+  .btn-text:hover {
+    background: transparent;
+    color: var(--color-ink-soft);
+  }
+
+  .btn-block {
+    display: flex;
+    width: 100%;
+  }
+  .btn-sm {
+    min-height: 2.5rem;
+    padding: 0.625rem 1.25rem;
+  }
+
+  /* Links */
+  /* Inline body link: hairline underline that firms up on hover. */
+  .link {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.25em;
+    text-decoration-color: var(--color-ink-mute);
+    transition: text-decoration-color var(--duration-ui) var(--ease-luxe);
+  }
+  .link:hover {
+    text-decoration-color: var(--color-ink);
+  }
+
+  /* Navigation / footer link: uppercase label, underline grows in from left. */
+  .link-nav {
+    position: relative;
+    display: inline-block;
+    font-size: var(--text-2xs);
+    line-height: var(--text-2xs--line-height);
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    font-weight: 500;
+    padding-block: 0.25rem;
+  }
+  .link-nav::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--duration-ui) var(--ease-luxe);
+  }
+  .link-nav:hover::after,
+  .link-nav[aria-current="page"]::after {
+    transform: scaleX(1);
+  }
+
+  /* Quiet footer link: sentence-case, colour shift only. */
+  .link-quiet {
+    color: var(--color-ink-soft);
+    transition: color var(--duration-ui) var(--ease-luxe);
+  }
+  .link-quiet:hover {
+    color: var(--color-ink);
+  }
+
+  /* Product card text block (pair with .frame-product). */
+  .product-card__name {
+    font-size: var(--text-xs);
+    line-height: var(--text-xs--line-height);
+  }
+  .product-card__price {
+    font-size: var(--text-xs);
+    color: var(--color-ink-soft);
+  }
 }

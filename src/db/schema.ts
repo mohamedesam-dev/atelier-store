@@ -62,6 +62,16 @@ export const verification = pgTable("verification", {
 
 /* ---------- Store tables ---------- */
 
+export const category = pgTable("category", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  slug: text("slug").notNull().unique(),
+  label: text("label").notNull(),
+  // Tile image on the home page (Unsplash photo id). Null = no home tile.
+  imageUrl: text("image_url"),
+  imageAlt: text("image_alt"),
+  sortOrder: integer("sort_order").notNull().default(0),
+});
+
 export const product = pgTable(
   "product",
   {
@@ -70,11 +80,18 @@ export const product = pgTable(
     name: text("name").notNull(),
     description: text("description").notNull().default(""),
     priceCents: integer("price_cents").notNull(),
+    // Unsplash photo id (e.g. "1551028719-00167b16eac5"); see src/components/photo.tsx
     imageUrl: text("image_url"),
+    imageAlt: text("image_alt").notNull().default(""),
+    categoryId: uuid("category_id").references(() => category.id),
+    isNew: boolean("is_new").notNull().default(false),
     stock: integer("stock").notNull().default(0),
     createdAt: timestamp("created_at").notNull().defaultNow(),
   },
-  (t) => [index("product_slug_idx").on(t.slug)],
+  (t) => [
+    index("product_slug_idx").on(t.slug),
+    index("product_category_idx").on(t.categoryId),
+  ],
 );
 
 export const order = pgTable("order", {
