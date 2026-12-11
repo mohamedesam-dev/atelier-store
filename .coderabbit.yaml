@@ -1,0 +1,37 @@
+﻿language: en-US
+early_access: false
+
+reviews:
+  profile: assertive
+  request_changes_workflow: false
+  high_level_summary: true
+  auto_review:
+    enabled: true
+    drafts: false
+
+  path_filters:
+    - "!**/node_modules/**"
+    - "!**/.next/**"
+    - "!**/.env*"
+    - "!**/*.lock"
+    - "!**/package-lock.json"
+    - "!**/pnpm-lock.yaml"
+
+  path_instructions:
+    - path: "**/*"
+      instructions: |
+        Review for security, performance, maintainability,
+        accessibility, logic errors and production readiness.
+        Prioritize critical bugs over stylistic preferences.
+    - path: "src/**/*"
+      instructions: |
+        Review Next.js, TypeScript, authentication,
+        authorization, input validation, API security,
+        checkout logic and responsive design.
+    - path: "drizzle/**/*"
+      instructions: |
+        Review database integrity, migrations, SQL injection,
+        constraints, indexes and data security.
+
+chat:
+  auto_reply: true
