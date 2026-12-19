@@ -52,7 +52,7 @@ async function main() {
   console.log(`Seeded. ${cats.length} categories, ${count.length} products.`);
 }
 
-main().catch((err) => {
-  console.error(err);
+main().catch(() => {
+  console.error("Catalog seed failed. Check the database and migration state.");
   process.exit(1);
 });

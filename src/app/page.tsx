@@ -1,16 +1,26 @@
+import { ProductCard } from "@/components/product-card";
+import { Suspense } from "react";
+import { catalog } from "@/lib/store";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { Photo } from "@/components/photo";
-import {
-  categories,
-  collections,
-  featuredProducts,
-  formatPrice,
-  heroImage,
-  storyImage,
-} from "@/lib/catalog";
+import { collections, heroImage, storyImage } from "@/lib/catalog";
 
 const zoom =
   "transition-transform duration-700 ease-(--ease-luxe) group-hover:scale-[1.04] motion-reduce:transform-none";
+
+export const metadata = pageMeta(
+  "/",
+  "Atelier — Made slowly, worn always",
+  "Explore Atelier clothing, seasonal collections and new arrivals.",
+);
+
+async function Selection() {
+  const { products } = await catalog();
+  return products
+    .slice(0, 8)
+    .map((p) => <ProductCard key={p.slug} product={p} />);
+}
 
 export default function Home() {
   return (
@@ -18,13 +28,9 @@ export default function Home() {
       {/* 1. Hero: full-bleed editorial image, headline anchored bottom-left */}
       <section aria-labelledby="hero-title" className="relative text-paper">
         <div className="frame-hero">
-          <Photo
-            image={heroImage}
-            sizes="100vw"
-            priority
-          />
+          <Photo image={heroImage} sizes="100vw" priority />
         </div>
-        <div className="absolute inset-0 flex items-end bg-gradient-to-t from-black/65 via-black/15 to-transparent">
+        <div className="absolute inset-0 flex items-end bg-gradient-to-t from-black/70 via-black/40 to-transparent">
           <div className="container-page pb-10 md:pb-16">
             <p className="eyebrow mb-4">Autumn / Winter</p>
             <h1 id="hero-title" className="display-lg max-w-3xl">
@@ -81,46 +87,28 @@ export default function Home() {
       </section>
 
       {/* 3. Product-focused section: curated grid */}
-      <section aria-labelledby="products-title" className="pb-(--section-space)">
+      <section
+        aria-labelledby="products-title"
+        className="pb-(--section-space)"
+      >
         <div className="container-page">
           <div className="mb-8 flex items-end justify-between gap-6">
             <h2 id="products-title" className="display-sm">
               Selected for the season
             </h2>
-            <Link href="/collections/new" className="link-nav shrink-0">
+            <Link href="/products" className="link-nav shrink-0">
               View all
             </Link>
           </div>
 
           <ul className="product-grid">
-            {featuredProducts.map((p) => (
-              <li key={p.slug}>
-                <Link href={`/products/${p.slug}`} className="group block">
-                  <div className="frame-product">
-                    <Photo
-                      image={p.image}
-                      sizes="(min-width: 1600px) 20vw, (min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw"
-                      className={zoom}
-                    />
-                    {p.isNew && (
-                      <span className="label-caps bg-paper absolute left-3 top-3 px-2 py-1">
-                        New
-                      </span>
-                    )}
-                  </div>
-                  <div
-                    className="stack mt-4"
-                    style={{ "--stack": "0.25rem" } as React.CSSProperties}
-                  >
-                    <p className="label-caps text-ink-mute">{p.category}</p>
-                    <p className="product-card__name">{p.name}</p>
-                    <p className="product-card__price">
-                      {formatPrice(p.priceCents)}
-                    </p>
-                  </div>
-                </Link>
-              </li>
-            ))}
+            <Suspense
+              fallback={
+                <li className="frame-product" aria-label="Loading products" />
+              }
+            >
+              <Selection />
+            </Suspense>
           </ul>
         </div>
       </section>
@@ -144,8 +132,8 @@ export default function Home() {
             </h2>
             <p className="text-ink-soft max-w-md text-base">
               Every piece begins with material and proportion. We work with
-              small workshops and keep our collections tight, so what you
-              choose stays in your wardrobe for years.
+              small workshops and keep our collections tight, so what you choose
+              stays in your wardrobe for years.
             </p>
             <div>
               <Link href="/about" className="btn">
@@ -163,23 +151,36 @@ export default function Home() {
             Shop by category
           </h2>
           <ul className="grid grid-cols-2 gap-(--grid-gap) lg:grid-cols-4">
-            {categories.map((c) => (
-              <li key={c.href}>
-                <Link href={c.href} className="group block">
-                  <div className="frame-product">
-                    <Photo
-                      image={c.image}
-                      sizes="(min-width: 1024px) 25vw, 50vw"
-                      className={zoom}
-                    />
-                  </div>
-                  <p className="link-nav mt-4">{c.label}</p>
-                </Link>
-              </li>
-            ))}
+            <Suspense
+              fallback={
+                <li className="frame-product" aria-label="Loading categories" />
+              }
+            >
+              <Tiles />
+            </Suspense>
           </ul>
         </div>
       </section>
     </main>
   );
+}
+
+async function Tiles() {
+  const { categories } = await catalog();
+  return categories
+    .filter((c) => c.image)
+    .map((c) => (
+      <li key={c.href}>
+        <Link href={c.href} className="group block">
+          <div className="frame-product">
+            <Photo
+              image={c.image}
+              sizes="(min-width: 1024px) 25vw, 50vw"
+              className={zoom}
+            />
+          </div>
+          <p className="link-nav mt-4">{c.label}</p>
+        </Link>
+      </li>
+    ));
 }

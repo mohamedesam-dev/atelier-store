@@ -1,35 +1,26 @@
 import Link from "next/link";
 import { Suspense } from "react";
 import type { Metadata } from "next";
-import { asc, count, eq, max } from "drizzle-orm";
+import { pageMeta } from "@/lib/seo";
+import { catalog } from "@/lib/store";
 import { Photo } from "@/components/photo";
-import { db } from "@/db";
-import { category, product } from "@/db/schema";
 
-export const metadata: Metadata = {
-  title: "Collections — Atelier",
-  description: "Shop Atelier by category.",
-};
+export const metadata: Metadata = pageMeta(
+  "/collections",
+  "Collections — Atelier",
+  "Shop Atelier by category.",
+);
 
 const zoom =
   "transition-transform duration-700 ease-(--ease-luxe) group-hover:scale-[1.04] motion-reduce:transform-none";
 
 async function Categories() {
-  const rows = await db
-    .select({
-      slug: category.slug,
-      label: category.label,
-      imageUrl: category.imageUrl,
-      imageAlt: category.imageAlt,
-      // Fallback tile image for categories without their own (e.g. Men).
-      productImage: max(product.imageUrl),
-      productAlt: max(product.imageAlt),
-      pieces: count(product.id),
-    })
-    .from(category)
-    .leftJoin(product, eq(product.categoryId, category.id))
-    .groupBy(category.id)
-    .orderBy(asc(category.sortOrder));
+  const { products, categories } = await catalog();
+  const rows = categories.map((c) => {
+    const items = products.filter((p) => p.categorySlug === c.slug);
+    const image = c.image ?? items.find((p) => p.image)?.image;
+    return { ...c, image, pieces: items.length };
+  });
 
   return (
     <>
@@ -44,15 +35,13 @@ async function Categories() {
         {rows.length > 0 ? (
           <ul className="grid grid-cols-2 gap-(--grid-gap) lg:grid-cols-4">
             {rows.map((c) => {
-              const id = c.imageUrl ?? c.productImage;
-              const alt = c.imageUrl ? c.imageAlt : c.productAlt;
               return (
                 <li key={c.slug}>
-                  <Link href={`/collections/${c.slug}`} className="group block">
+                  <Link href={c.href} className="group block">
                     <div className="frame-product">
-                      {id && (
+                      {c.image && (
                         <Photo
-                          image={{ id, alt: alt ?? c.label }}
+                          image={c.image}
                           sizes="(min-width: 1024px) 25vw, 50vw"
                           className={zoom}
                         />

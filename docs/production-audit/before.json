@@ -1,0 +1,465 @@
+{
+  "rows": [
+    {
+      "engine": "chromium",
+      "route": "/",
+      "width": 390,
+      "overflow": 0,
+      "cls": 0,
+      "lcp": 760,
+      "event": 24,
+      "ttfb": 85,
+      "js": 143871,
+      "images": 156442,
+      "requests": 24,
+      "heap": 5776137
+    },
+    {
+      "engine": "chromium",
+      "route": "/",
+      "width": 1440,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "route": "/products",
+      "width": 390,
+      "overflow": 0,
+      "cls": 0,
+      "lcp": 632,
+      "event": 0,
+      "ttfb": 137,
+      "js": 0,
+      "images": 0,
+      "requests": 27,
+      "heap": 19751009
+    },
+    {
+      "engine": "chromium",
+      "route": "/products",
+      "width": 1440,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "route": "/products/leather-biker-jacket",
+      "width": 390,
+      "overflow": 0,
+      "cls": 0,
+      "lcp": 164,
+      "event": 0,
+      "ttfb": 17,
+      "js": 0,
+      "images": 0,
+      "requests": 20,
+      "heap": 28505812
+    },
+    {
+      "engine": "chromium",
+      "route": "/products/leather-biker-jacket",
+      "width": 1440,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "route": "/collections",
+      "width": 390,
+      "overflow": 0,
+      "cls": 0,
+      "lcp": 488,
+      "event": 0,
+      "ttfb": 30,
+      "js": 0,
+      "images": 0,
+      "requests": 24,
+      "heap": 25450004
+    },
+    {
+      "engine": "chromium",
+      "route": "/collections",
+      "width": 1440,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "route": "/collections/men",
+      "width": 390,
+      "overflow": 186,
+      "cls": 0,
+      "lcp": 92,
+      "event": 0,
+      "ttfb": 10,
+      "js": 0,
+      "images": 0,
+      "requests": 17,
+      "heap": 40512776
+    },
+    {
+      "engine": "chromium",
+      "route": "/collections/men",
+      "width": 1440,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "route": "/new-arrivals",
+      "width": 390,
+      "overflow": 0,
+      "cls": 0,
+      "lcp": 456,
+      "event": 0,
+      "ttfb": 48,
+      "js": 0,
+      "images": 0,
+      "requests": 31,
+      "heap": 45024227
+    },
+    {
+      "engine": "chromium",
+      "route": "/new-arrivals",
+      "width": 1440,
+      "overflow": 0
+    }
+  ],
+  "issues": [
+    [
+      "chromium",
+      "/",
+      "http",
+      "/cart",
+      404
+    ],
+    [
+      "chromium",
+      "/",
+      "console",
+      "Failed to"
+    ],
+    [
+      "chromium",
+      "/",
+      "http",
+      "/search",
+      404
+    ],
+    [
+      "chromium",
+      "/",
+      "console",
+      "Failed to"
+    ],
+    [
+      "chromium",
+      "/",
+      "http",
+      "/account",
+      404
+    ],
+    [
+      "chromium",
+      "/",
+      "console",
+      "Failed to"
+    ],
+    [
+      "chromium",
+      "/products",
+      "http",
+      "/cart",
+      404
+    ],
+    [
+      "chromium",
+      "/products",
+      "console",
+      "Failed to"
+    ],
+    [
+      "chromium",
+      "/products",
+      "http",
+      "/search",
+      404
+    ],
+    [
+      "chromium",
+      "/products",
+      "console",
+      "Failed to"
+    ],
+    [
+      "chromium",
+      "/products",
+      "http",
+      "/account",
+      404
+    ],
+    [
+      "chromium",
+      "/products",
+      "console",
+      "Failed to"
+    ],
+    [
+      "chromium",
+      "/products/leather-biker-jacket",
+      "http",
+      "/cart",
+      404
+    ],
+    [
+      "chromium",
+      "/products/leather-biker-jacket",
+      "console",
+      "Failed to"
+    ],
+    [
+      "chromium",
+      "/products/leather-biker-jacket",
+      "http",
+      "/search",
+      404
+    ],
+    [
+      "chromium",
+      "/products/leather-biker-jacket",
+      "console",
+      "Failed to"
+    ],
+    [
+      "chromium",
+      "/products/leather-biker-jacket",
+      "http",
+      "/account",
+      404
+    ],
+    [
+      "chromium",
+      "/products/leather-biker-jacket",
+      "console",
+      "Failed to"
+    ],
+    [
+      "chromium",
+      "/collections",
+      "http",
+      "/cart",
+      404
+    ],
+    [
+      "chromium",
+      "/collections",
+      "console",
+      "Failed to"
+    ],
+    [
+      "chromium",
+      "/collections",
+      "http",
+      "/search",
+      404
+    ],
+    [
+      "chromium",
+      "/collections",
+      "console",
+      "Failed to"
+    ],
+    [
+      "chromium",
+      "/collections",
+      "http",
+      "/account",
+      404
+    ],
+    [
+      "chromium",
+      "/collections",
+      "console",
+      "Failed to"
+    ],
+    [
+      "chromium",
+      "/collections/men",
+      "http",
+      "/cart",
+      404
+    ],
+    [
+      "chromium",
+      "/collections/men",
+      "console",
+      "Failed to"
+    ],
+    [
+      "chromium",
+      "/collections/men",
+      "overflow",
+      390,
+      186
+    ],
+    [
+      "chromium",
+      "/collections/men",
+      "http",
+      "/search",
+      404
+    ],
+    [
+      "chromium",
+      "/collections/men",
+      "console",
+      "Failed to"
+    ],
+    [
+      "chromium",
+      "/collections/men",
+      "http",
+      "/account",
+      404
+    ],
+    [
+      "chromium",
+      "/collections/men",
+      "console",
+      "Failed to"
+    ],
+    [
+      "chromium",
+      "/new-arrivals",
+      "http",
+      "/cart",
+      404
+    ],
+    [
+      "chromium",
+      "/new-arrivals",
+      "console",
+      "Failed to"
+    ],
+    [
+      "chromium",
+      "/new-arrivals",
+      "http",
+      "/search",
+      404
+    ],
+    [
+      "chromium",
+      "/new-arrivals",
+      "console",
+      "Failed to"
+    ],
+    [
+      "chromium",
+      "/new-arrivals",
+      "http",
+      "/account",
+      404
+    ],
+    [
+      "chromium",
+      "/new-arrivals",
+      "console",
+      "Failed to"
+    ],
+    [
+      "chromium",
+      "/new-arrivals",
+      "link",
+      "/search",
+      404
+    ],
+    [
+      "chromium",
+      "/new-arrivals",
+      "link",
+      "/account",
+      404
+    ],
+    [
+      "chromium",
+      "/new-arrivals",
+      "link",
+      "/cart",
+      404
+    ],
+    [
+      "chromium",
+      "/new-arrivals",
+      "link",
+      "/about",
+      404
+    ],
+    [
+      "chromium",
+      "/new-arrivals",
+      "link",
+      "/help/contact",
+      404
+    ],
+    [
+      "chromium",
+      "/new-arrivals",
+      "link",
+      "/help/shipping",
+      404
+    ],
+    [
+      "chromium",
+      "/new-arrivals",
+      "link",
+      "/help/returns",
+      404
+    ],
+    [
+      "chromium",
+      "/new-arrivals",
+      "link",
+      "/help/care",
+      404
+    ],
+    [
+      "chromium",
+      "/new-arrivals",
+      "link",
+      "/about/craft",
+      404
+    ],
+    [
+      "chromium",
+      "/new-arrivals",
+      "link",
+      "/about/sustainability",
+      404
+    ],
+    [
+      "chromium",
+      "/new-arrivals",
+      "link",
+      "/careers",
+      404
+    ],
+    [
+      "chromium",
+      "/new-arrivals",
+      "link",
+      "/legal/terms",
+      404
+    ],
+    [
+      "chromium",
+      "/new-arrivals",
+      "link",
+      "/legal/privacy",
+      404
+    ],
+    [
+      "chromium",
+      "/new-arrivals",
+      "link",
+      "/legal/cookies",
+      404
+    ]
+  ]
+}

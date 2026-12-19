@@ -1,7 +1,7 @@
 import Image from "next/image";
-import type { Img } from "@/lib/catalog";
+import { photoUrl, type Img } from "@/lib/catalog";
 
-// Remote Unsplash photo that fills its parent. The parent must be positioned
+// Unsplash photo that fills its parent. The parent must be positioned
 // (the frame-* utilities are) and sets the aspect ratio.
 export function Photo({
   image,
@@ -9,19 +9,21 @@ export function Photo({
   priority = false,
   className = "",
 }: {
-  image: Img;
+  image: Img | null;
   sizes: string;
   priority?: boolean;
   className?: string;
 }) {
+  const src = image && photoUrl(image.id);
+  if (!src || !image) return null;
   return (
     <div className={`relative h-full w-full ${className}`}>
       <Image
-        src={`https://images.unsplash.com/photo-${image.id}?auto=format&fit=crop&w=1400&q=75`}
+        src={src}
         alt={image.alt}
         fill
         sizes={sizes}
-        priority={priority}
+        preload={priority}
         className="bg-stone-50 object-cover"
       />
     </div>

@@ -1,4 +1,8 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Atelier
+
+Next.js storefront using Drizzle, Neon PostgreSQL and Better Auth. See the [local audit](docs/production-audit/MASTER_AUDIT_REPORT.md) and [test instructions](docs/production-audit/TEST_RESULTS.md).
+
+Use the pinned lockfile with `pnpm install --frozen-lockfile`. For development, configure DATABASE_URL, BETTER_AUTH_SECRET, BETTER_AUTH_URL and NEXT_PUBLIC_APP_URL in an ignored local environment file. Use a development Neon database with the migrations applied. The automated browser harness starts a separate temporary local PostgreSQL instance and supplies its own settings.
 
 ## Getting Started
 

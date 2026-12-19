@@ -1,37 +1,20 @@
+import { ProductCard } from "@/components/product-card";
 import Link from "next/link";
 import { Suspense } from "react";
 import type { Metadata } from "next";
-import { desc, eq } from "drizzle-orm";
-import { Photo } from "@/components/photo";
-import { db } from "@/db";
-import { category, product } from "@/db/schema";
-import { formatPrice } from "@/lib/catalog";
+import { pageMeta } from "@/lib/seo";
+import { catalog } from "@/lib/store";
 
-export const metadata: Metadata = {
-  title: "New Arrivals — Atelier",
-  description: "The latest pieces added to Atelier.",
-};
+export const metadata: Metadata = pageMeta(
+  "/new-arrivals",
+  "New Arrivals — Atelier",
+  "The latest pieces added to Atelier.",
+);
 
 const LIMIT = 12;
 
-const zoom =
-  "transition-transform duration-700 ease-(--ease-luxe) group-hover:scale-[1.04] motion-reduce:transform-none";
-
 async function NewArrivals() {
-  const products = await db
-    .select({
-      slug: product.slug,
-      name: product.name,
-      priceCents: product.priceCents,
-      imageUrl: product.imageUrl,
-      imageAlt: product.imageAlt,
-      isNew: product.isNew,
-      category: category.label,
-    })
-    .from(product)
-    .leftJoin(category, eq(product.categoryId, category.id))
-    .orderBy(desc(product.createdAt), desc(product.id))
-    .limit(LIMIT);
+  const products = (await catalog()).products.slice(-LIMIT).reverse();
 
   return (
     <>
@@ -46,37 +29,7 @@ async function NewArrivals() {
         {products.length > 0 ? (
           <ul className="product-grid">
             {products.map((p, i) => (
-              <li key={p.slug}>
-                <Link href={`/products/${p.slug}`} className="group block">
-                  <div className="frame-product">
-                    {p.imageUrl && (
-                      <Photo
-                        image={{ id: p.imageUrl, alt: p.imageAlt }}
-                        sizes="(min-width: 1600px) 20vw, (min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw"
-                        priority={i < 4}
-                        className={zoom}
-                      />
-                    )}
-                    {p.isNew && (
-                      <span className="label-caps bg-paper absolute left-3 top-3 px-2 py-1">
-                        New
-                      </span>
-                    )}
-                  </div>
-                  <div
-                    className="stack mt-4"
-                    style={{ "--stack": "0.25rem" } as React.CSSProperties}
-                  >
-                    {p.category && (
-                      <p className="label-caps text-ink-mute">{p.category}</p>
-                    )}
-                    <p className="product-card__name">{p.name}</p>
-                    <p className="product-card__price">
-                      {formatPrice(p.priceCents)}
-                    </p>
-                  </div>
-                </Link>
-              </li>
+              <ProductCard key={p.slug} product={p} priority={i === 0} />
             ))}
           </ul>
         ) : (

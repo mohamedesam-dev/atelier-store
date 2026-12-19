@@ -1,63 +1,71 @@
+import { ProductCard } from "@/components/product-card";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { Photo } from "@/components/photo";
-import { featuredProducts, formatPrice } from "@/lib/catalog";
-
-/* ---------- Static generation ------------------------------------------- */
-
-export const instant = false;
-
-export function generateStaticParams() {
-  return featuredProducts.map((p) => ({ slug: p.slug }));
-}
+import { formatPrice, photoUrl } from "@/lib/catalog";
+import { pageMeta, origin } from "@/lib/seo";
+import { catalog } from "@/lib/store";
+import { AddToBag } from "@/components/bag";
 
 /* ---------- Dynamic metadata -------------------------------------------- */
 
 export async function generateMetadata(
-  props: PageProps<"/products/[slug]">
+  props: PageProps<"/products/[slug]">,
 ): Promise<Metadata> {
   const { slug } = await props.params;
-  const product = featuredProducts.find((p) => p.slug === slug);
+  const { products } = await catalog();
+  const product = products.find((p) => p.slug === decodeURIComponent(slug));
 
   if (!product) {
     return { title: "Product not found — Atelier" };
   }
 
-  return {
-    title: `${product.name} — Atelier`,
-    description: `Shop the ${product.name} from Atelier. ${product.category}. ${formatPrice(product.priceCents)}.`,
-  };
+  return pageMeta(
+    "/products/" + slug,
+    product.name + " — Atelier",
+    product.description || product.name,
+    product.image?.id,
+  );
 }
-
-/* ---------- Helpers ------------------------------------------------------ */
-
-/** Products in the same category, excluding the current one (max 4). */
-function getRelated(slug: string, category: string) {
-  return featuredProducts
-    .filter((p) => p.slug !== slug && p.category === category)
-    .slice(0, 4);
-}
-
-const zoom =
-  "transition-transform duration-700 ease-(--ease-luxe) group-hover:scale-[1.04] motion-reduce:transform-none";
 
 /* ---------- Page --------------------------------------------------------- */
 
 export default async function ProductPage(
-  props: PageProps<"/products/[slug]">
+  props: PageProps<"/products/[slug]">,
 ) {
   const { slug } = await props.params;
-  const product = featuredProducts.find((p) => p.slug === slug);
+  const { products } = await catalog();
+  const product = products.find((p) => p.slug === decodeURIComponent(slug));
 
   if (!product) {
     notFound();
   }
 
-  const related = getRelated(product.slug, product.category);
+  const related = products
+    .filter(
+      (p) => p.categorySlug === product.categorySlug && p.slug !== product.slug,
+    )
+    .slice(0, 4);
+  const image = product.image && photoUrl(product.image.id);
+  const structured = {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: product.name,
+    description: product.description,
+    category: product.category,
+    image: image ? new URL(image, origin).href : undefined,
+    url: origin + "/products/" + encodeURIComponent(product.slug),
+  };
 
   return (
     <main>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(structured).replace(/</g, "\\u003c"),
+        }}
+      />
       {/* Breadcrumb */}
       <nav aria-label="Breadcrumb" className="container-page pt-6 pb-4">
         <ol className="flex items-center gap-2 label-caps text-ink-mute">
@@ -111,19 +119,18 @@ export default async function ProductPage(
               </p>
 
               <p className="text-base text-ink-soft max-w-md leading-relaxed">
-                Crafted from the finest materials with meticulous attention to
-                detail. This piece is designed to become a lasting part of your
-                wardrobe — worn season after season, only getting better with
-                time.
+                {product.description}
               </p>
 
               {/* Divider */}
               <hr className="border-hairline" />
 
               {/* Add to bag */}
-              <button className="btn btn-primary btn-block mt-2">
-                Add to bag — {formatPrice(product.priceCents)}
-              </button>
+              <AddToBag
+                slug={product.slug}
+                stock={product.stock}
+                price={formatPrice(product.priceCents)}
+              />
 
               {/* Shipping note */}
               <p className="label-caps text-ink-mute text-center">
@@ -147,39 +154,7 @@ export default async function ProductPage(
 
             <ul className="product-grid">
               {related.map((p) => (
-                <li key={p.slug}>
-                  <Link
-                    href={`/products/${p.slug}`}
-                    className="group block"
-                  >
-                    <div className="frame-product">
-                      <Photo
-                        image={p.image}
-                        sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw"
-                        className={zoom}
-                      />
-                      {p.isNew && (
-                        <span className="label-caps bg-paper absolute left-3 top-3 px-2 py-1">
-                          New
-                        </span>
-                      )}
-                    </div>
-                    <div
-                      className="stack mt-4"
-                      style={
-                        { "--stack": "0.25rem" } as React.CSSProperties
-                      }
-                    >
-                      <p className="label-caps text-ink-mute">
-                        {p.category}
-                      </p>
-                      <p className="product-card__name">{p.name}</p>
-                      <p className="product-card__price">
-                        {formatPrice(p.priceCents)}
-                      </p>
-                    </div>
-                  </Link>
-                </li>
+                <ProductCard key={p.slug} product={p} />
               ))}
             </ul>
           </div>

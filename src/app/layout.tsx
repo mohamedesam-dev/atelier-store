@@ -1,3 +1,4 @@
+import { origin } from "@/lib/seo";
 import type { Metadata } from "next";
 import { Geist, Cormorant_Garamond } from "next/font/google";
 import "./globals.css";
@@ -12,10 +13,11 @@ const geistSans = Geist({
 const cormorant = Cormorant_Garamond({
   variable: "--font-cormorant",
   subsets: ["latin"],
-  weight: ["300", "400", "500"],
+  weight: ["300"],
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(origin),
   title: "Atelier",
   description: "Atelier store",
 };
@@ -28,7 +30,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="min-h-full flex flex-col">
         <SiteHeader />
-        <div id="main" className="flex-1">
+        <div id="main" tabIndex={-1} className="flex-1">
           {children}
         </div>
         <SiteFooter />

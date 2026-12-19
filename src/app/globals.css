@@ -13,7 +13,7 @@
   --color-paper: #ffffff;
   --color-ink: #121212;
   --color-ink-soft: #4a4a4a; /* secondary text */
-  --color-ink-mute: #767676; /* captions, placeholders (4.5:1 on white) */
+  --color-ink-mute: #666666; /* captions, placeholders (4.5:1 on white) */
   --color-stone-50: #f7f6f4; /* alt section / image placeholder background */
   --color-stone-100: #efede9;
   --color-hairline: #e3e1dd; /* default 1px borders and dividers */
@@ -495,4 +495,14 @@
     font-size: var(--text-xs);
     color: var(--color-ink-soft);
   }
+}
+
+@layer base {
+  main, footer { overflow-wrap: anywhere; }
+  button:not(:disabled) { cursor: pointer; }
+  .text-paper a:focus-visible { outline-color: white; }
+  input:not([type="hidden"]), select { border-color: var(--color-ink-mute); }
+  footer summary { list-style: none; }
+  footer summary::after { content: " +"; }
+  footer details[open] summary::after { content: " −"; }
 }

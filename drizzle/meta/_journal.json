@@ -8,6 +8,20 @@
       "when": 1795988779180,
       "tag": "0000_exotic_scrambler",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797174681243,
+      "tag": "0001_integrity",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797691800000,
+      "tag": "0002_user_role",
+      "breakpoints": true
     }
   ]
 }

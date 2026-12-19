@@ -1,60 +1,40 @@
+import { ProductCard } from "@/components/product-card";
 import Link from "next/link";
 import { Suspense } from "react";
 import type { Metadata } from "next";
-import { Photo } from "@/components/photo";
-import { featuredProducts, formatPrice } from "@/lib/catalog";
+import { catalog } from "@/lib/store";
+import { pageMeta } from "@/lib/seo";
+import { filterProducts } from "@/lib/catalog";
 
-export const metadata: Metadata = {
-  title: "All Products — Atelier",
-  description: "Browse the complete collection of pieces crafted by Atelier.",
-};
-
-const zoom =
-  "transition-transform duration-700 ease-(--ease-luxe) group-hover:scale-[1.04] motion-reduce:transform-none";
-
-const filterCategories = [
-  { label: "All", value: "all" },
-  { label: "Outerwear", value: "outerwear" },
-  { label: "Knitwear", value: "knitwear" },
-  { label: "Trousers", value: "trousers" },
-  { label: "Tops", value: "tops" },
-  { label: "Men", value: "men" },
-];
+export const metadata: Metadata = pageMeta(
+  "/products",
+  "All Products — Atelier",
+  "Browse the complete collection of pieces crafted by Atelier.",
+);
 
 async function ProductCatalog({
   searchParams,
 }: {
   searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
 }) {
-  const resolvedParams = await searchParams;
+  const [{ products: all, categories }, params] = await Promise.all([
+    catalog(),
+    searchParams,
+  ]);
+  const filterCategories = [
+    { label: "All", value: "all" },
+    ...categories.map((c) => ({ label: c.label, value: c.slug })),
+  ];
   const currentCategory =
-    typeof resolvedParams.category === "string"
-      ? resolvedParams.category.toLowerCase()
-      : "all";
-
+    typeof params.category === "string" ? params.category.toLowerCase() : "all";
   const currentSort =
-    typeof resolvedParams.sort === "string"
-      ? resolvedParams.sort
+    typeof params.sort === "string" &&
+    ["price-asc", "price-desc", "new"].includes(params.sort)
+      ? params.sort
       : "featured";
-
-  // Filter products
-  let products =
-    currentCategory === "all"
-      ? [...featuredProducts]
-      : featuredProducts.filter(
-          (p) => p.category.toLowerCase() === currentCategory
-        );
-
-  // Sort products
-  if (currentSort === "price-asc") {
-    products.sort((a, b) => a.priceCents - b.priceCents);
-  } else if (currentSort === "price-desc") {
-    products.sort((a, b) => b.priceCents - a.priceCents);
-  } else if (currentSort === "new") {
-    products = products
-      .filter((p) => p.isNew)
-      .concat(products.filter((p) => !p.isNew));
-  }
+  const query =
+    typeof params.q === "string" ? params.q.trim().slice(0, 100) : "";
+  const products = filterProducts(all, currentCategory, currentSort, query);
 
   return (
     <>
@@ -70,16 +50,16 @@ async function ProductCatalog({
         <div className="flex flex-wrap items-center gap-2">
           {filterCategories.map((cat) => {
             const isActive = currentCategory === cat.value;
-            const href =
-              cat.value === "all"
-                ? "/products"
-                : `/products?category=${cat.value}${
-                    currentSort !== "featured" ? `&sort=${currentSort}` : ""
-                  }`;
+            const filters = new URLSearchParams();
+            if (cat.value !== "all") filters.set("category", cat.value);
+            if (currentSort !== "featured") filters.set("sort", currentSort);
+            if (query) filters.set("q", query);
+            const href = "/products" + (filters.size ? "?" + filters : "");
 
             return (
               <Link
                 key={cat.value}
+                aria-current={isActive ? "page" : undefined}
                 href={href}
                 className={`btn btn-sm ${
                   isActive ? "btn-primary" : "hover:bg-stone-50"
@@ -92,44 +72,48 @@ async function ProductCatalog({
         </div>
       </div>
 
-      {/* Product grid */}
+      <form
+        action="/products"
+        className="flex flex-wrap items-center gap-3 mt-4"
+        key={currentSort}
+      >
+        {currentCategory !== "all" && (
+          <input type="hidden" name="category" value={currentCategory} />
+        )}
+        {query && (
+          <>
+            <p>Results for “{query}”</p>
+            <input type="hidden" name="q" value={query} />
+          </>
+        )}
+        <label htmlFor="sort" className="label-caps">
+          Sort by
+        </label>
+        <select
+          id="sort"
+          name="sort"
+          className="w-auto p-2"
+          defaultValue={currentSort}
+        >
+          <option value="featured">Featured</option>
+          <option value="price-asc">Price, low to high</option>
+          <option value="price-desc">Price, high to low</option>
+          <option value="new">New first</option>
+        </select>
+        <button className="btn btn-sm">Apply</button>
+      </form>
       <div className="pt-10">
         {products.length > 0 ? (
           <ul className="product-grid">
             {products.map((p) => (
-              <li key={p.slug}>
-                <Link href={`/products/${p.slug}`} className="group block">
-                  <div className="frame-product">
-                    <Photo
-                      image={p.image}
-                      sizes="(min-width: 1600px) 20vw, (min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw"
-                      className={zoom}
-                    />
-                    {p.isNew && (
-                      <span className="label-caps bg-paper absolute left-3 top-3 px-2 py-1">
-                        New
-                      </span>
-                    )}
-                  </div>
-                  <div
-                    className="stack mt-4"
-                    style={{ "--stack": "0.25rem" } as React.CSSProperties}
-                  >
-                    <p className="label-caps text-ink-mute">{p.category}</p>
-                    <p className="product-card__name">{p.name}</p>
-                    <p className="product-card__price">
-                      {formatPrice(p.priceCents)}
-                    </p>
-                  </div>
-                </Link>
-              </li>
+              <ProductCard key={p.slug} product={p} />
             ))}
           </ul>
         ) : (
           <div className="flex flex-col items-center justify-center py-20 text-center">
             <p className="display-sm mb-4">No pieces found</p>
             <p className="text-ink-soft text-base max-w-sm mb-8">
-              No products found in this category. Browse all pieces instead.
+              No products match your selection. Browse all pieces instead.
             </p>
             <Link href="/products" className="btn">
               View all products
@@ -147,8 +131,8 @@ function ProductCatalogSkeleton() {
       <div className="border-b-hairline pb-8 flex flex-col md:flex-row justify-between gap-6">
         <div className="h-10 w-48 bg-stone-100" />
         <div className="flex gap-2">
-          {filterCategories.map((c) => (
-            <div key={c.value} className="h-10 w-20 bg-stone-100" />
+          {[1, 2, 3, 4, 5, 6].map((c) => (
+            <div key={c} className="h-10 w-20 bg-stone-100" />
           ))}
         </div>
       </div>

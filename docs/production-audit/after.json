@@ -1,0 +1,2025 @@
+{
+  "rows": [
+    {
+      "engine": "chromium",
+      "route": "/",
+      "width": 390,
+      "overflow": 0,
+      "cls": 0,
+      "lcp": 988,
+      "event": 24,
+      "ttfb": 56,
+      "js": 147317,
+      "images": 156442,
+      "requests": 29,
+      "heap": 6880698
+    },
+    {
+      "engine": "chromium",
+      "route": "/",
+      "width": 320,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "route": "/",
+      "width": 375,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "route": "/",
+      "width": 430,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "route": "/",
+      "width": 768,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "route": "/",
+      "width": 1024,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "route": "/",
+      "width": 1280,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "route": "/",
+      "width": 1440,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "route": "/",
+      "width": 1920,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "route": "/",
+      "width": 2560,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "route": "/products",
+      "width": 390,
+      "overflow": 0,
+      "cls": 0,
+      "lcp": 496,
+      "event": 0,
+      "ttfb": 34,
+      "js": 0,
+      "images": 0,
+      "requests": 29,
+      "heap": 20779367
+    },
+    {
+      "engine": "chromium",
+      "route": "/products",
+      "width": 320,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "route": "/products",
+      "width": 375,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "route": "/products",
+      "width": 430,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "route": "/products",
+      "width": 768,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "route": "/products",
+      "width": 1024,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "route": "/products",
+      "width": 1280,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "route": "/products",
+      "width": 1440,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "route": "/products",
+      "width": 1920,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "route": "/products",
+      "width": 2560,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "route": "/products/leather-biker-jacket",
+      "width": 390,
+      "overflow": 0,
+      "cls": 0,
+      "lcp": 424,
+      "event": 0,
+      "ttfb": 23,
+      "js": 0,
+      "images": 0,
+      "requests": 22,
+      "heap": 21161442
+    },
+    {
+      "engine": "chromium",
+      "route": "/products/leather-biker-jacket",
+      "width": 320,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "route": "/products/leather-biker-jacket",
+      "width": 375,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "route": "/products/leather-biker-jacket",
+      "width": 430,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "route": "/products/leather-biker-jacket",
+      "width": 768,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "route": "/products/leather-biker-jacket",
+      "width": 1024,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "route": "/products/leather-biker-jacket",
+      "width": 1280,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "route": "/products/leather-biker-jacket",
+      "width": 1440,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "route": "/products/leather-biker-jacket",
+      "width": 1920,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "route": "/products/leather-biker-jacket",
+      "width": 2560,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "route": "/collections",
+      "width": 390,
+      "overflow": 0,
+      "cls": 0,
+      "lcp": 480,
+      "event": 0,
+      "ttfb": 18,
+      "js": 0,
+      "images": 0,
+      "requests": 26,
+      "heap": 30166663
+    },
+    {
+      "engine": "chromium",
+      "route": "/collections",
+      "width": 320,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "route": "/collections",
+      "width": 375,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "route": "/collections",
+      "width": 430,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "route": "/collections",
+      "width": 768,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "route": "/collections",
+      "width": 1024,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "route": "/collections",
+      "width": 1280,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "route": "/collections",
+      "width": 1440,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "route": "/collections",
+      "width": 1920,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "route": "/collections",
+      "width": 2560,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "route": "/collections/men",
+      "width": 390,
+      "overflow": 0,
+      "cls": 0.025957641478178837,
+      "lcp": 436,
+      "event": 0,
+      "ttfb": 20,
+      "js": 0,
+      "images": 0,
+      "requests": 19,
+      "heap": 27226594
+    },
+    {
+      "engine": "chromium",
+      "route": "/collections/men",
+      "width": 320,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "route": "/collections/men",
+      "width": 375,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "route": "/collections/men",
+      "width": 430,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "route": "/collections/men",
+      "width": 768,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "route": "/collections/men",
+      "width": 1024,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "route": "/collections/men",
+      "width": 1280,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "route": "/collections/men",
+      "width": 1440,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "route": "/collections/men",
+      "width": 1920,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "route": "/collections/men",
+      "width": 2560,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "route": "/new-arrivals",
+      "width": 390,
+      "overflow": 0,
+      "cls": 0,
+      "lcp": 504,
+      "event": 0,
+      "ttfb": 51,
+      "js": 0,
+      "images": 0,
+      "requests": 30,
+      "heap": 34730235
+    },
+    {
+      "engine": "chromium",
+      "route": "/new-arrivals",
+      "width": 320,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "route": "/new-arrivals",
+      "width": 375,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "route": "/new-arrivals",
+      "width": 430,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "route": "/new-arrivals",
+      "width": 768,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "route": "/new-arrivals",
+      "width": 1024,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "route": "/new-arrivals",
+      "width": 1280,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "route": "/new-arrivals",
+      "width": 1440,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "route": "/new-arrivals",
+      "width": 1920,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "route": "/new-arrivals",
+      "width": 2560,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "route": "/account",
+      "width": 390,
+      "overflow": 0,
+      "cls": 0,
+      "lcp": 136,
+      "event": 0,
+      "ttfb": 17,
+      "js": 0,
+      "images": 0,
+      "requests": 18,
+      "heap": 31107918
+    },
+    {
+      "engine": "chromium",
+      "route": "/account",
+      "width": 320,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "route": "/account",
+      "width": 375,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "route": "/account",
+      "width": 430,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "route": "/account",
+      "width": 768,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "route": "/account",
+      "width": 1024,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "route": "/account",
+      "width": 1280,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "route": "/account",
+      "width": 1440,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "route": "/account",
+      "width": 1920,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "route": "/account",
+      "width": 2560,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "route": "/cart",
+      "width": 390,
+      "overflow": 0,
+      "cls": 0,
+      "lcp": 116,
+      "event": 0,
+      "ttfb": 21,
+      "js": 0,
+      "images": 0,
+      "requests": 16,
+      "heap": 37764196
+    },
+    {
+      "engine": "chromium",
+      "route": "/cart",
+      "width": 320,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "route": "/cart",
+      "width": 375,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "route": "/cart",
+      "width": 430,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "route": "/cart",
+      "width": 768,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "route": "/cart",
+      "width": 1024,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "route": "/cart",
+      "width": 1280,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "route": "/cart",
+      "width": 1440,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "route": "/cart",
+      "width": 1920,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "route": "/cart",
+      "width": 2560,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "route": "/search",
+      "width": 390,
+      "overflow": 0,
+      "cls": 0,
+      "lcp": 132,
+      "event": 0,
+      "ttfb": 15,
+      "js": 0,
+      "images": 0,
+      "requests": 18,
+      "heap": 44803600
+    },
+    {
+      "engine": "chromium",
+      "route": "/search",
+      "width": 320,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "route": "/search",
+      "width": 375,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "route": "/search",
+      "width": 430,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "route": "/search",
+      "width": 768,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "route": "/search",
+      "width": 1024,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "route": "/search",
+      "width": 1280,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "route": "/search",
+      "width": 1440,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "route": "/search",
+      "width": 1920,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "route": "/search",
+      "width": 2560,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "route": "/about",
+      "width": 390,
+      "overflow": 0,
+      "cls": 0,
+      "lcp": 160,
+      "event": 0,
+      "ttfb": 14,
+      "js": 0,
+      "images": 0,
+      "requests": 17,
+      "heap": 66133085
+    },
+    {
+      "engine": "chromium",
+      "route": "/about",
+      "width": 320,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "route": "/about",
+      "width": 375,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "route": "/about",
+      "width": 430,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "route": "/about",
+      "width": 768,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "route": "/about",
+      "width": 1024,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "route": "/about",
+      "width": 1280,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "route": "/about",
+      "width": 1440,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "route": "/about",
+      "width": 1920,
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "route": "/about",
+      "width": 2560,
+      "overflow": 0
+    },
+    {
+      "engine": "firefox",
+      "route": "/",
+      "width": 390,
+      "overflow": 0,
+      "cls": 0,
+      "lcp": 860,
+      "event": 40,
+      "ttfb": 91,
+      "js": 160685,
+      "images": 114064,
+      "requests": 32
+    },
+    {
+      "engine": "firefox",
+      "route": "/",
+      "width": 320,
+      "overflow": 0
+    },
+    {
+      "engine": "firefox",
+      "route": "/",
+      "width": 375,
+      "overflow": 0
+    },
+    {
+      "engine": "firefox",
+      "route": "/",
+      "width": 430,
+      "overflow": 0
+    },
+    {
+      "engine": "firefox",
+      "route": "/",
+      "width": 768,
+      "overflow": 0
+    },
+    {
+      "engine": "firefox",
+      "route": "/",
+      "width": 1024,
+      "overflow": 0
+    },
+    {
+      "engine": "firefox",
+      "route": "/",
+      "width": 1280,
+      "overflow": 0
+    },
+    {
+      "engine": "firefox",
+      "route": "/",
+      "width": 1440,
+      "overflow": 0
+    },
+    {
+      "engine": "firefox",
+      "route": "/",
+      "width": 1920,
+      "overflow": 0
+    },
+    {
+      "engine": "firefox",
+      "route": "/",
+      "width": 2560,
+      "overflow": 0
+    },
+    {
+      "engine": "firefox",
+      "route": "/products",
+      "width": 390,
+      "overflow": 0,
+      "cls": 0,
+      "lcp": 140,
+      "event": 0,
+      "ttfb": -166,
+      "js": 0,
+      "images": 0,
+      "requests": 20
+    },
+    {
+      "engine": "firefox",
+      "route": "/products",
+      "width": 320,
+      "overflow": 0
+    },
+    {
+      "engine": "firefox",
+      "route": "/products",
+      "width": 375,
+      "overflow": 0
+    },
+    {
+      "engine": "firefox",
+      "route": "/products",
+      "width": 430,
+      "overflow": 0
+    },
+    {
+      "engine": "firefox",
+      "route": "/products",
+      "width": 768,
+      "overflow": 0
+    },
+    {
+      "engine": "firefox",
+      "route": "/products",
+      "width": 1024,
+      "overflow": 0
+    },
+    {
+      "engine": "firefox",
+      "route": "/products",
+      "width": 1280,
+      "overflow": 0
+    },
+    {
+      "engine": "firefox",
+      "route": "/products",
+      "width": 1440,
+      "overflow": 0
+    },
+    {
+      "engine": "firefox",
+      "route": "/products",
+      "width": 1920,
+      "overflow": 0
+    },
+    {
+      "engine": "firefox",
+      "route": "/products",
+      "width": 2560,
+      "overflow": 0
+    },
+    {
+      "engine": "firefox",
+      "route": "/products/leather-biker-jacket",
+      "width": 390,
+      "overflow": 0,
+      "cls": 0,
+      "lcp": 338,
+      "event": 0,
+      "ttfb": -11,
+      "js": 0,
+      "images": 0,
+      "requests": 19
+    },
+    {
+      "engine": "firefox",
+      "route": "/products/leather-biker-jacket",
+      "width": 320,
+      "overflow": 0
+    },
+    {
+      "engine": "firefox",
+      "route": "/products/leather-biker-jacket",
+      "width": 375,
+      "overflow": 0
+    },
+    {
+      "engine": "firefox",
+      "route": "/products/leather-biker-jacket",
+      "width": 430,
+      "overflow": 0
+    },
+    {
+      "engine": "firefox",
+      "route": "/products/leather-biker-jacket",
+      "width": 768,
+      "overflow": 0
+    },
+    {
+      "engine": "firefox",
+      "route": "/products/leather-biker-jacket",
+      "width": 1024,
+      "overflow": 0
+    },
+    {
+      "engine": "firefox",
+      "route": "/products/leather-biker-jacket",
+      "width": 1280,
+      "overflow": 0
+    },
+    {
+      "engine": "firefox",
+      "route": "/products/leather-biker-jacket",
+      "width": 1440,
+      "overflow": 0
+    },
+    {
+      "engine": "firefox",
+      "route": "/products/leather-biker-jacket",
+      "width": 1920,
+      "overflow": 0
+    },
+    {
+      "engine": "firefox",
+      "route": "/products/leather-biker-jacket",
+      "width": 2560,
+      "overflow": 0
+    },
+    {
+      "engine": "firefox",
+      "route": "/collections",
+      "width": 390,
+      "overflow": 0,
+      "cls": 0,
+      "lcp": 62,
+      "event": 0,
+      "ttfb": -40,
+      "js": 0,
+      "images": 0,
+      "requests": 21
+    },
+    {
+      "engine": "firefox",
+      "route": "/collections",
+      "width": 320,
+      "overflow": 0
+    },
+    {
+      "engine": "firefox",
+      "route": "/collections",
+      "width": 375,
+      "overflow": 0
+    },
+    {
+      "engine": "firefox",
+      "route": "/collections",
+      "width": 430,
+      "overflow": 0
+    },
+    {
+      "engine": "firefox",
+      "route": "/collections",
+      "width": 768,
+      "overflow": 0
+    },
+    {
+      "engine": "firefox",
+      "route": "/collections",
+      "width": 1024,
+      "overflow": 0
+    },
+    {
+      "engine": "firefox",
+      "route": "/collections",
+      "width": 1280,
+      "overflow": 0
+    },
+    {
+      "engine": "firefox",
+      "route": "/collections",
+      "width": 1440,
+      "overflow": 0
+    },
+    {
+      "engine": "firefox",
+      "route": "/collections",
+      "width": 1920,
+      "overflow": 0
+    },
+    {
+      "engine": "firefox",
+      "route": "/collections",
+      "width": 2560,
+      "overflow": 0
+    },
+    {
+      "engine": "firefox",
+      "route": "/collections/men",
+      "width": 390,
+      "overflow": 0,
+      "cls": 0,
+      "lcp": 49,
+      "event": 0,
+      "ttfb": -1,
+      "js": 0,
+      "images": 0,
+      "requests": 19
+    },
+    {
+      "engine": "firefox",
+      "route": "/collections/men",
+      "width": 320,
+      "overflow": 0
+    },
+    {
+      "engine": "firefox",
+      "route": "/collections/men",
+      "width": 375,
+      "overflow": 0
+    },
+    {
+      "engine": "firefox",
+      "route": "/collections/men",
+      "width": 430,
+      "overflow": 0
+    },
+    {
+      "engine": "firefox",
+      "route": "/collections/men",
+      "width": 768,
+      "overflow": 0
+    },
+    {
+      "engine": "firefox",
+      "route": "/collections/men",
+      "width": 1024,
+      "overflow": 0
+    },
+    {
+      "engine": "firefox",
+      "route": "/collections/men",
+      "width": 1280,
+      "overflow": 0
+    },
+    {
+      "engine": "firefox",
+      "route": "/collections/men",
+      "width": 1440,
+      "overflow": 0
+    },
+    {
+      "engine": "firefox",
+      "route": "/collections/men",
+      "width": 1920,
+      "overflow": 0
+    },
+    {
+      "engine": "firefox",
+      "route": "/collections/men",
+      "width": 2560,
+      "overflow": 0
+    },
+    {
+      "engine": "firefox",
+      "route": "/new-arrivals",
+      "width": 390,
+      "overflow": 0,
+      "cls": 0,
+      "lcp": 187,
+      "event": 0,
+      "ttfb": -16,
+      "js": 0,
+      "images": 0,
+      "requests": 20
+    },
+    {
+      "engine": "firefox",
+      "route": "/new-arrivals",
+      "width": 320,
+      "overflow": 0
+    },
+    {
+      "engine": "firefox",
+      "route": "/new-arrivals",
+      "width": 375,
+      "overflow": 0
+    },
+    {
+      "engine": "firefox",
+      "route": "/new-arrivals",
+      "width": 430,
+      "overflow": 0
+    },
+    {
+      "engine": "firefox",
+      "route": "/new-arrivals",
+      "width": 768,
+      "overflow": 0
+    },
+    {
+      "engine": "firefox",
+      "route": "/new-arrivals",
+      "width": 1024,
+      "overflow": 0
+    },
+    {
+      "engine": "firefox",
+      "route": "/new-arrivals",
+      "width": 1280,
+      "overflow": 0
+    },
+    {
+      "engine": "firefox",
+      "route": "/new-arrivals",
+      "width": 1440,
+      "overflow": 0
+    },
+    {
+      "engine": "firefox",
+      "route": "/new-arrivals",
+      "width": 1920,
+      "overflow": 0
+    },
+    {
+      "engine": "firefox",
+      "route": "/new-arrivals",
+      "width": 2560,
+      "overflow": 0
+    },
+    {
+      "engine": "firefox",
+      "route": "/account",
+      "width": 390,
+      "overflow": 0,
+      "cls": 0,
+      "lcp": 104,
+      "event": 0,
+      "ttfb": -4,
+      "js": 0,
+      "images": 0,
+      "requests": 18
+    },
+    {
+      "engine": "firefox",
+      "route": "/account",
+      "width": 320,
+      "overflow": 0
+    },
+    {
+      "engine": "firefox",
+      "route": "/account",
+      "width": 375,
+      "overflow": 0
+    },
+    {
+      "engine": "firefox",
+      "route": "/account",
+      "width": 430,
+      "overflow": 0
+    },
+    {
+      "engine": "firefox",
+      "route": "/account",
+      "width": 768,
+      "overflow": 0
+    },
+    {
+      "engine": "firefox",
+      "route": "/account",
+      "width": 1024,
+      "overflow": 0
+    },
+    {
+      "engine": "firefox",
+      "route": "/account",
+      "width": 1280,
+      "overflow": 0
+    },
+    {
+      "engine": "firefox",
+      "route": "/account",
+      "width": 1440,
+      "overflow": 0
+    },
+    {
+      "engine": "firefox",
+      "route": "/account",
+      "width": 1920,
+      "overflow": 0
+    },
+    {
+      "engine": "firefox",
+      "route": "/account",
+      "width": 2560,
+      "overflow": 0
+    },
+    {
+      "engine": "firefox",
+      "route": "/cart",
+      "width": 390,
+      "overflow": 0,
+      "cls": 0,
+      "lcp": 436,
+      "event": 0,
+      "ttfb": -3,
+      "js": 0,
+      "images": 0,
+      "requests": 16
+    },
+    {
+      "engine": "firefox",
+      "route": "/cart",
+      "width": 320,
+      "overflow": 0
+    },
+    {
+      "engine": "firefox",
+      "route": "/cart",
+      "width": 375,
+      "overflow": 0
+    },
+    {
+      "engine": "firefox",
+      "route": "/cart",
+      "width": 430,
+      "overflow": 0
+    },
+    {
+      "engine": "firefox",
+      "route": "/cart",
+      "width": 768,
+      "overflow": 0
+    },
+    {
+      "engine": "firefox",
+      "route": "/cart",
+      "width": 1024,
+      "overflow": 0
+    },
+    {
+      "engine": "firefox",
+      "route": "/cart",
+      "width": 1280,
+      "overflow": 0
+    },
+    {
+      "engine": "firefox",
+      "route": "/cart",
+      "width": 1440,
+      "overflow": 0
+    },
+    {
+      "engine": "firefox",
+      "route": "/cart",
+      "width": 1920,
+      "overflow": 0
+    },
+    {
+      "engine": "firefox",
+      "route": "/cart",
+      "width": 2560,
+      "overflow": 0
+    },
+    {
+      "engine": "firefox",
+      "route": "/search",
+      "width": 390,
+      "overflow": 0,
+      "cls": 0,
+      "lcp": 131,
+      "event": 0,
+      "ttfb": -3,
+      "js": 0,
+      "images": 0,
+      "requests": 18
+    },
+    {
+      "engine": "firefox",
+      "route": "/search",
+      "width": 320,
+      "overflow": 0
+    },
+    {
+      "engine": "firefox",
+      "route": "/search",
+      "width": 375,
+      "overflow": 0
+    },
+    {
+      "engine": "firefox",
+      "route": "/search",
+      "width": 430,
+      "overflow": 0
+    },
+    {
+      "engine": "firefox",
+      "route": "/search",
+      "width": 768,
+      "overflow": 0
+    },
+    {
+      "engine": "firefox",
+      "route": "/search",
+      "width": 1024,
+      "overflow": 0
+    },
+    {
+      "engine": "firefox",
+      "route": "/search",
+      "width": 1280,
+      "overflow": 0
+    },
+    {
+      "engine": "firefox",
+      "route": "/search",
+      "width": 1440,
+      "overflow": 0
+    },
+    {
+      "engine": "firefox",
+      "route": "/search",
+      "width": 1920,
+      "overflow": 0
+    },
+    {
+      "engine": "firefox",
+      "route": "/search",
+      "width": 2560,
+      "overflow": 0
+    },
+    {
+      "engine": "firefox",
+      "route": "/about",
+      "width": 390,
+      "overflow": 0,
+      "cls": 0,
+      "lcp": 75,
+      "event": 0,
+      "ttfb": -4,
+      "js": 0,
+      "images": 0,
+      "requests": 16
+    },
+    {
+      "engine": "firefox",
+      "route": "/about",
+      "width": 320,
+      "overflow": 0
+    },
+    {
+      "engine": "firefox",
+      "route": "/about",
+      "width": 375,
+      "overflow": 0
+    },
+    {
+      "engine": "firefox",
+      "route": "/about",
+      "width": 430,
+      "overflow": 0
+    },
+    {
+      "engine": "firefox",
+      "route": "/about",
+      "width": 768,
+      "overflow": 0
+    },
+    {
+      "engine": "firefox",
+      "route": "/about",
+      "width": 1024,
+      "overflow": 0
+    },
+    {
+      "engine": "firefox",
+      "route": "/about",
+      "width": 1280,
+      "overflow": 0
+    },
+    {
+      "engine": "firefox",
+      "route": "/about",
+      "width": 1440,
+      "overflow": 0
+    },
+    {
+      "engine": "firefox",
+      "route": "/about",
+      "width": 1920,
+      "overflow": 0
+    },
+    {
+      "engine": "firefox",
+      "route": "/about",
+      "width": 2560,
+      "overflow": 0
+    },
+    {
+      "engine": "webkit",
+      "route": "/",
+      "width": 390,
+      "overflow": 0,
+      "cls": 0,
+      "lcp": 492,
+      "event": 32,
+      "ttfb": 14,
+      "js": 160685,
+      "images": 0,
+      "requests": 29
+    },
+    {
+      "engine": "webkit",
+      "route": "/",
+      "width": 320,
+      "overflow": 0
+    },
+    {
+      "engine": "webkit",
+      "route": "/",
+      "width": 375,
+      "overflow": 0
+    },
+    {
+      "engine": "webkit",
+      "route": "/",
+      "width": 430,
+      "overflow": 0
+    },
+    {
+      "engine": "webkit",
+      "route": "/",
+      "width": 768,
+      "overflow": 0
+    },
+    {
+      "engine": "webkit",
+      "route": "/",
+      "width": 1024,
+      "overflow": 0
+    },
+    {
+      "engine": "webkit",
+      "route": "/",
+      "width": 1280,
+      "overflow": 0
+    },
+    {
+      "engine": "webkit",
+      "route": "/",
+      "width": 1440,
+      "overflow": 0
+    },
+    {
+      "engine": "webkit",
+      "route": "/",
+      "width": 1920,
+      "overflow": 0
+    },
+    {
+      "engine": "webkit",
+      "route": "/",
+      "width": 2560,
+      "overflow": 0
+    },
+    {
+      "engine": "webkit",
+      "route": "/products",
+      "width": 390,
+      "overflow": 0,
+      "cls": 0,
+      "lcp": 232,
+      "event": 0,
+      "ttfb": 6,
+      "js": 0,
+      "images": 0,
+      "requests": 28
+    },
+    {
+      "engine": "webkit",
+      "route": "/products",
+      "width": 320,
+      "overflow": 0
+    },
+    {
+      "engine": "webkit",
+      "route": "/products",
+      "width": 375,
+      "overflow": 0
+    },
+    {
+      "engine": "webkit",
+      "route": "/products",
+      "width": 430,
+      "overflow": 0
+    },
+    {
+      "engine": "webkit",
+      "route": "/products",
+      "width": 768,
+      "overflow": 0
+    },
+    {
+      "engine": "webkit",
+      "route": "/products",
+      "width": 1024,
+      "overflow": 0
+    },
+    {
+      "engine": "webkit",
+      "route": "/products",
+      "width": 1280,
+      "overflow": 0
+    },
+    {
+      "engine": "webkit",
+      "route": "/products",
+      "width": 1440,
+      "overflow": 0
+    },
+    {
+      "engine": "webkit",
+      "route": "/products",
+      "width": 1920,
+      "overflow": 0
+    },
+    {
+      "engine": "webkit",
+      "route": "/products",
+      "width": 2560,
+      "overflow": 0
+    },
+    {
+      "engine": "webkit",
+      "route": "/products/leather-biker-jacket",
+      "width": 390,
+      "overflow": 0,
+      "cls": 0,
+      "lcp": 396,
+      "event": 0,
+      "ttfb": 3,
+      "js": 0,
+      "images": 0,
+      "requests": 20
+    },
+    {
+      "engine": "webkit",
+      "route": "/products/leather-biker-jacket",
+      "width": 320,
+      "overflow": 0
+    },
+    {
+      "engine": "webkit",
+      "route": "/products/leather-biker-jacket",
+      "width": 375,
+      "overflow": 0
+    },
+    {
+      "engine": "webkit",
+      "route": "/products/leather-biker-jacket",
+      "width": 430,
+      "overflow": 0
+    },
+    {
+      "engine": "webkit",
+      "route": "/products/leather-biker-jacket",
+      "width": 768,
+      "overflow": 0
+    },
+    {
+      "engine": "webkit",
+      "route": "/products/leather-biker-jacket",
+      "width": 1024,
+      "overflow": 0
+    },
+    {
+      "engine": "webkit",
+      "route": "/products/leather-biker-jacket",
+      "width": 1280,
+      "overflow": 0
+    },
+    {
+      "engine": "webkit",
+      "route": "/products/leather-biker-jacket",
+      "width": 1440,
+      "overflow": 0
+    },
+    {
+      "engine": "webkit",
+      "route": "/products/leather-biker-jacket",
+      "width": 1920,
+      "overflow": 0
+    },
+    {
+      "engine": "webkit",
+      "route": "/products/leather-biker-jacket",
+      "width": 2560,
+      "overflow": 0
+    },
+    {
+      "engine": "webkit",
+      "route": "/collections",
+      "width": 390,
+      "overflow": 0,
+      "cls": 0,
+      "lcp": 404,
+      "event": 0,
+      "ttfb": 3,
+      "js": 0,
+      "images": 0,
+      "requests": 25
+    },
+    {
+      "engine": "webkit",
+      "route": "/collections",
+      "width": 320,
+      "overflow": 0
+    },
+    {
+      "engine": "webkit",
+      "route": "/collections",
+      "width": 375,
+      "overflow": 0
+    },
+    {
+      "engine": "webkit",
+      "route": "/collections",
+      "width": 430,
+      "overflow": 0
+    },
+    {
+      "engine": "webkit",
+      "route": "/collections",
+      "width": 768,
+      "overflow": 0
+    },
+    {
+      "engine": "webkit",
+      "route": "/collections",
+      "width": 1024,
+      "overflow": 0
+    },
+    {
+      "engine": "webkit",
+      "route": "/collections",
+      "width": 1280,
+      "overflow": 0
+    },
+    {
+      "engine": "webkit",
+      "route": "/collections",
+      "width": 1440,
+      "overflow": 0
+    },
+    {
+      "engine": "webkit",
+      "route": "/collections",
+      "width": 1920,
+      "overflow": 0
+    },
+    {
+      "engine": "webkit",
+      "route": "/collections",
+      "width": 2560,
+      "overflow": 0
+    },
+    {
+      "engine": "webkit",
+      "route": "/collections/men",
+      "width": 390,
+      "overflow": 0,
+      "cls": 0,
+      "lcp": 456,
+      "event": 0,
+      "ttfb": 9,
+      "js": 0,
+      "images": 0,
+      "requests": 19
+    },
+    {
+      "engine": "webkit",
+      "route": "/collections/men",
+      "width": 320,
+      "overflow": 0
+    },
+    {
+      "engine": "webkit",
+      "route": "/collections/men",
+      "width": 375,
+      "overflow": 0
+    },
+    {
+      "engine": "webkit",
+      "route": "/collections/men",
+      "width": 430,
+      "overflow": 0
+    },
+    {
+      "engine": "webkit",
+      "route": "/collections/men",
+      "width": 768,
+      "overflow": 0
+    },
+    {
+      "engine": "webkit",
+      "route": "/collections/men",
+      "width": 1024,
+      "overflow": 0
+    },
+    {
+      "engine": "webkit",
+      "route": "/collections/men",
+      "width": 1280,
+      "overflow": 0
+    },
+    {
+      "engine": "webkit",
+      "route": "/collections/men",
+      "width": 1440,
+      "overflow": 0
+    },
+    {
+      "engine": "webkit",
+      "route": "/collections/men",
+      "width": 1920,
+      "overflow": 0
+    },
+    {
+      "engine": "webkit",
+      "route": "/collections/men",
+      "width": 2560,
+      "overflow": 0
+    },
+    {
+      "engine": "webkit",
+      "route": "/new-arrivals",
+      "width": 390,
+      "overflow": 0,
+      "cls": 0,
+      "lcp": 208,
+      "event": 0,
+      "ttfb": 4,
+      "js": 0,
+      "images": 0,
+      "requests": 28
+    },
+    {
+      "engine": "webkit",
+      "route": "/new-arrivals",
+      "width": 320,
+      "overflow": 0
+    },
+    {
+      "engine": "webkit",
+      "route": "/new-arrivals",
+      "width": 375,
+      "overflow": 0
+    },
+    {
+      "engine": "webkit",
+      "route": "/new-arrivals",
+      "width": 430,
+      "overflow": 0
+    },
+    {
+      "engine": "webkit",
+      "route": "/new-arrivals",
+      "width": 768,
+      "overflow": 0
+    },
+    {
+      "engine": "webkit",
+      "route": "/new-arrivals",
+      "width": 1024,
+      "overflow": 0
+    },
+    {
+      "engine": "webkit",
+      "route": "/new-arrivals",
+      "width": 1280,
+      "overflow": 0
+    },
+    {
+      "engine": "webkit",
+      "route": "/new-arrivals",
+      "width": 1440,
+      "overflow": 0
+    },
+    {
+      "engine": "webkit",
+      "route": "/new-arrivals",
+      "width": 1920,
+      "overflow": 0
+    },
+    {
+      "engine": "webkit",
+      "route": "/new-arrivals",
+      "width": 2560,
+      "overflow": 0
+    },
+    {
+      "engine": "webkit",
+      "route": "/account",
+      "width": 390,
+      "overflow": 0,
+      "cls": 0,
+      "lcp": 54,
+      "event": 0,
+      "ttfb": 4,
+      "js": 0,
+      "images": 0,
+      "requests": 17
+    },
+    {
+      "engine": "webkit",
+      "route": "/account",
+      "width": 320,
+      "overflow": 0
+    },
+    {
+      "engine": "webkit",
+      "route": "/account",
+      "width": 375,
+      "overflow": 0
+    },
+    {
+      "engine": "webkit",
+      "route": "/account",
+      "width": 430,
+      "overflow": 0
+    },
+    {
+      "engine": "webkit",
+      "route": "/account",
+      "width": 768,
+      "overflow": 0
+    },
+    {
+      "engine": "webkit",
+      "route": "/account",
+      "width": 1024,
+      "overflow": 0
+    },
+    {
+      "engine": "webkit",
+      "route": "/account",
+      "width": 1280,
+      "overflow": 0
+    },
+    {
+      "engine": "webkit",
+      "route": "/account",
+      "width": 1440,
+      "overflow": 0
+    },
+    {
+      "engine": "webkit",
+      "route": "/account",
+      "width": 1920,
+      "overflow": 0
+    },
+    {
+      "engine": "webkit",
+      "route": "/account",
+      "width": 2560,
+      "overflow": 0
+    },
+    {
+      "engine": "webkit",
+      "route": "/cart",
+      "width": 390,
+      "overflow": 0,
+      "cls": 0,
+      "lcp": 75,
+      "event": 0,
+      "ttfb": 6,
+      "js": 0,
+      "images": 0,
+      "requests": 15
+    },
+    {
+      "engine": "webkit",
+      "route": "/cart",
+      "width": 320,
+      "overflow": 0
+    },
+    {
+      "engine": "webkit",
+      "route": "/cart",
+      "width": 375,
+      "overflow": 0
+    },
+    {
+      "engine": "webkit",
+      "route": "/cart",
+      "width": 430,
+      "overflow": 0
+    },
+    {
+      "engine": "webkit",
+      "route": "/cart",
+      "width": 768,
+      "overflow": 0
+    },
+    {
+      "engine": "webkit",
+      "route": "/cart",
+      "width": 1024,
+      "overflow": 0
+    },
+    {
+      "engine": "webkit",
+      "route": "/cart",
+      "width": 1280,
+      "overflow": 0
+    },
+    {
+      "engine": "webkit",
+      "route": "/cart",
+      "width": 1440,
+      "overflow": 0
+    },
+    {
+      "engine": "webkit",
+      "route": "/cart",
+      "width": 1920,
+      "overflow": 0
+    },
+    {
+      "engine": "webkit",
+      "route": "/cart",
+      "width": 2560,
+      "overflow": 0
+    },
+    {
+      "engine": "webkit",
+      "route": "/search",
+      "width": 390,
+      "overflow": 0,
+      "cls": 0,
+      "lcp": 70,
+      "event": 0,
+      "ttfb": 6,
+      "js": 0,
+      "images": 0,
+      "requests": 17
+    },
+    {
+      "engine": "webkit",
+      "route": "/search",
+      "width": 320,
+      "overflow": 0
+    },
+    {
+      "engine": "webkit",
+      "route": "/search",
+      "width": 375,
+      "overflow": 0
+    },
+    {
+      "engine": "webkit",
+      "route": "/search",
+      "width": 430,
+      "overflow": 0
+    },
+    {
+      "engine": "webkit",
+      "route": "/search",
+      "width": 768,
+      "overflow": 0
+    },
+    {
+      "engine": "webkit",
+      "route": "/search",
+      "width": 1024,
+      "overflow": 0
+    },
+    {
+      "engine": "webkit",
+      "route": "/search",
+      "width": 1280,
+      "overflow": 0
+    },
+    {
+      "engine": "webkit",
+      "route": "/search",
+      "width": 1440,
+      "overflow": 0
+    },
+    {
+      "engine": "webkit",
+      "route": "/search",
+      "width": 1920,
+      "overflow": 0
+    },
+    {
+      "engine": "webkit",
+      "route": "/search",
+      "width": 2560,
+      "overflow": 0
+    },
+    {
+      "engine": "webkit",
+      "route": "/about",
+      "width": 390,
+      "overflow": 0,
+      "cls": 0,
+      "lcp": 160,
+      "event": 0,
+      "ttfb": 4,
+      "js": 0,
+      "images": 0,
+      "requests": 16
+    },
+    {
+      "engine": "webkit",
+      "route": "/about",
+      "width": 320,
+      "overflow": 0
+    },
+    {
+      "engine": "webkit",
+      "route": "/about",
+      "width": 375,
+      "overflow": 0
+    },
+    {
+      "engine": "webkit",
+      "route": "/about",
+      "width": 430,
+      "overflow": 0
+    },
+    {
+      "engine": "webkit",
+      "route": "/about",
+      "width": 768,
+      "overflow": 0
+    },
+    {
+      "engine": "webkit",
+      "route": "/about",
+      "width": 1024,
+      "overflow": 0
+    },
+    {
+      "engine": "webkit",
+      "route": "/about",
+      "width": 1280,
+      "overflow": 0
+    },
+    {
+      "engine": "webkit",
+      "route": "/about",
+      "width": 1440,
+      "overflow": 0
+    },
+    {
+      "engine": "webkit",
+      "route": "/about",
+      "width": 1920,
+      "overflow": 0
+    },
+    {
+      "engine": "webkit",
+      "route": "/about",
+      "width": 2560,
+      "overflow": 0
+    }
+  ],
+  "issues": []
+}

@@ -1,51 +1,38 @@
+import { ProductCard } from "@/components/product-card";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { Photo } from "@/components/photo";
-import {
-  formatPrice,
-  getCollectionBySlug,
-  getAllCollectionSlugs,
-} from "@/lib/catalog";
-
-/* ---------- Static generation ------------------------------------------- */
-
-export const instant = false;
-
-export function generateStaticParams() {
-  return getAllCollectionSlugs().map((slug) => ({ slug }));
-}
+import { pageMeta } from "@/lib/seo";
+import { getCollectionBySlug } from "@/lib/store";
 
 /* ---------- Dynamic metadata -------------------------------------------- */
 
 export async function generateMetadata(
-  props: PageProps<"/collections/[slug]">
+  props: PageProps<"/collections/[slug]">,
 ): Promise<Metadata> {
   const { slug } = await props.params;
-  const collection = getCollectionBySlug(slug);
+  const collection = await getCollectionBySlug(decodeURIComponent(slug));
 
   if (!collection) {
     return { title: "Collection not found — Atelier" };
   }
 
-  return {
-    title: `${collection.title} — Atelier`,
-    description: collection.description,
-  };
+  return pageMeta(
+    "/collections/" + slug,
+    collection.title + " — Atelier",
+    collection.description,
+    collection.image?.id,
+  );
 }
-
-/* ---------- Helpers ------------------------------------------------------ */
-
-const zoom =
-  "transition-transform duration-700 ease-(--ease-luxe) group-hover:scale-[1.04] motion-reduce:transform-none";
 
 /* ---------- Page --------------------------------------------------------- */
 
 export default async function CollectionPage(
-  props: PageProps<"/collections/[slug]">
+  props: PageProps<"/collections/[slug]">,
 ) {
   const { slug } = await props.params;
-  const collection = getCollectionBySlug(slug);
+  const collection = await getCollectionBySlug(decodeURIComponent(slug));
 
   if (!collection) {
     notFound();
@@ -58,10 +45,10 @@ export default async function CollectionPage(
       {/* Hero banner */}
       {image && (
         <section className="relative text-paper">
-          <div className="relative aspect-[3/1] min-h-48 max-h-[28rem] overflow-hidden bg-stone-50">
+          <div className="relative w-full h-[clamp(12rem,33.33vw,28rem)] overflow-hidden bg-stone-50">
             <Photo image={image} sizes="100vw" priority />
           </div>
-          <div className="absolute inset-0 flex items-end bg-gradient-to-t from-black/70 via-black/20 to-transparent">
+          <div className="absolute inset-0 flex items-end bg-gradient-to-t from-black/75 via-black/45 to-transparent">
             <div className="container-page pb-8 md:pb-12">
               <h1 className="display-md">{title}</h1>
               <p className="eyebrow mt-3 text-paper/80">
@@ -102,47 +89,15 @@ export default async function CollectionPage(
         {products.length > 0 ? (
           <ul className="product-grid">
             {products.map((p) => (
-              <li key={p.slug}>
-                <Link
-                  href={`/products/${p.slug}`}
-                  className="group block"
-                >
-                  <div className="frame-product">
-                    <Photo
-                      image={p.image}
-                      sizes="(min-width: 1600px) 20vw, (min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw"
-                      className={zoom}
-                    />
-                    {p.isNew && (
-                      <span className="label-caps bg-paper absolute left-3 top-3 px-2 py-1">
-                        New
-                      </span>
-                    )}
-                  </div>
-                  <div
-                    className="stack mt-4"
-                    style={
-                      { "--stack": "0.25rem" } as React.CSSProperties
-                    }
-                  >
-                    <p className="label-caps text-ink-mute">
-                      {p.category}
-                    </p>
-                    <p className="product-card__name">{p.name}</p>
-                    <p className="product-card__price">
-                      {formatPrice(p.priceCents)}
-                    </p>
-                  </div>
-                </Link>
-              </li>
+              <ProductCard key={p.slug} product={p} />
             ))}
           </ul>
         ) : (
           <div className="flex flex-col items-center justify-center py-20 text-center">
             <p className="display-sm mb-4">No pieces yet</p>
             <p className="text-ink-soft text-base max-w-sm mb-8">
-              This collection is being curated. Check back soon or explore
-              our other collections.
+              This collection is being curated. Check back soon or explore our
+              other collections.
             </p>
             <Link href="/" className="btn">
               Back to shop
